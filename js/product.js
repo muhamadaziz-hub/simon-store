@@ -22,12 +22,15 @@ function renderProductPage() {
   }
 
   const catObj = categories.find(c => c.id === catId);
-  const imgUrl = getProductImage(p.name, catId);
+  const imgUrl = p.image_url || getProductImage(p.name, catId);
+  const name = (lang === 'ru' ? p.name_ru : p.name_en) || p.name;
+  const desc = (lang === 'ru' ? p.description_ru : p.description_en) || p.description || '';
+
   const specLabels = {
     name: t('name'), mobo: t('motherboard'), cpu: t('processor'),
     gpu: t('gpu'), ssd: t('storage'), price: t('price')
   };
-  const specData = [['name',p.name],['mobo',p.mobo],['cpu',p.cpu],['gpu',p.gpu],['ssd',p.ssd],['price',p.price]]
+  const specData = [['name',name],['mobo',p.mobo],['cpu',p.cpu],['gpu',p.gpu],['ssd',p.ssd],['price',p.price]]
     .filter(s => s[1] && s[1] !== '-');
 
   mc.innerHTML = `
@@ -39,7 +42,8 @@ function renderProductPage() {
   </div>
   <div class="glass rounded-3xl p-8 md:p-12 flex flex-col lg:flex-row gap-12">
     <div class="flex-1">
-      <h2 class="text-3xl md:text-4xl font-bold mb-8">${p.name}</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-8">${name}</h2>
+      ${desc ? `<p class="text-txtDim mb-6">${desc}</p>` : ''}
       <div class="space-y-0 mb-8">
         ${specData.map(([k,v])=>`
         <div class="flex items-center justify-between py-3 border-b border-white/5">

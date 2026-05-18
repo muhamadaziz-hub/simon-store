@@ -21,20 +21,28 @@ function renderCategoryPage() {
   </div>
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
     ${items.map((p,i) => {
-      const imgUrl = getProductImage(p.name, catId);
+      if (window.adminPendingDeletes && window.adminPendingDeletes.includes(p.id)) return '';
+      const imgUrl = p.image_url || getProductImage(p.name, catId);
+      const isNew = p.isNew ? 'admin-new-card' : '';
+      const name = (lang === 'ru' ? p.name_ru : p.name_en) || p.name;
+
       return `
-      <a href="product.html?cat=${catId}&idx=${i}" class="card-hover glass rounded-2xl overflow-hidden text-left btn-press group fade-in" style="animation-delay:${i*30}ms;text-decoration:none;color:inherit">
-        <div class="product-img group-hover:scale-105 transition-transform" style="font-size:0">
-          <img src="${imgUrl}" alt="${p.name}" loading="lazy"
-               style="width:100%;height:100%;object-fit:cover;border-radius:20px 20px 0 0"
-               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <span class="emoji-fallback" style="display:none;font-size:3.5rem">${emojis[catId]||'📦'}</span>
-        </div>
-        <div class="p-4">
-          <p class="text-sm font-semibold leading-tight line-clamp-2 group-hover:text-accent transition-colors">${p.name}</p>
-          <p class="text-accent font-bold mt-2 text-lg">${p.price}</p>
-        </div>
-      </a>`;
+      <div class="relative group fade-in" style="animation-delay:${i*30}ms"
+           ${window.isAdminMode ? `draggable="true" ondragstart="handleDragStart(event, '${catId}', ${i})" ondragover="handleDragOver(event)" ondrop="handleDrop(event, '${catId}', ${i})"` : ''}>
+        <a href="product.html?cat=${catId}&idx=${i}" class="card-hover glass rounded-2xl overflow-hidden text-left btn-press group block ${isNew}" style="text-decoration:none;color:inherit">
+          <div class="product-img group-hover:scale-105 transition-transform" style="font-size:0">
+            <img src="${imgUrl}" alt="${name}" loading="lazy"
+                 style="width:100%;height:100%;object-fit:cover;border-radius:20px 20px 0 0"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <span class="emoji-fallback" style="display:none;font-size:3.5rem">${emojis[catId]||'📦'}</span>
+          </div>
+          <div class="p-4">
+            <p class="text-sm font-semibold leading-tight line-clamp-2 group-hover:text-accent transition-colors">${name}</p>
+            <p class="text-accent font-bold mt-2 text-lg">${p.price}</p>
+          </div>
+        </a>
+        ${window.isAdminMode && window.isDeleteMode ? `<button onclick="deleteCard('${catId}', ${i}, '${p.id||''}')" class="delete-overlay"><i data-lucide="x" class="w-4 h-4"></i></button>` : ''}
+      </div>`;
     }).join('')}
   </div>`;
   if (window.lucide && lucide.createIcons) lucide.createIcons();

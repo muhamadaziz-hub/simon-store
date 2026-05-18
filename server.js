@@ -36,6 +36,50 @@ db.serialize(() => {
     price TEXT NOT NULL,
     order_date DATETIME DEFAULT CURRENT_TIMESTAMP
   )`);
+
+  db.run(`CREATE TABLE IF NOT EXISTS admin_cards (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    description TEXT,
+    price TEXT,
+    image_url TEXT,
+    position INTEGER DEFAULT 0,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  )`);
+});
+
+app.get('/admin/cards', (req, res) => {
+  db.all(`SELECT * FROM admin_cards ORDER BY position ASC`, [], (err, rows) => {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    res.json(rows);
+  });
+});
+
+app.post('/admin/cards', (req, res) => {
+  const { name, category, description, price, image_url, position } = req.body || {};
+  if (!name || !category) {
+    return res.status(400).json({ error: 'Name and Category are required' });
+  }
+  const sql = `INSERT INTO admin_cards (name, category, description, price, image_url, position) VALUES (?, ?, ?, ?, ?, ?)`;
+  db.run(sql, [name, category, description, price, image_url, position || 0], function(err) {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    res.json({ id: this.lastID, message: 'Card added' });
+  });
+});
+
+app.delete('/admin/cards/:id', (req, res) => {
+  const { id } = req.params;
+  db.run(`DELETE FROM admin_cards WHERE id = ?`, [id], function(err) {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    res.json({ message: 'Card deleted' });
+  });
 });
 
 app.post('/place-order', (req, res) => {
