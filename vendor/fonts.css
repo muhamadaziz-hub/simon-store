@@ -1,0 +1,6 @@
+/* Offline font fallback — uses system fonts similar to Outfit */
+/* When internet is available, Outfit loads from Google Fonts via the HTML link */
+/* When offline, this provides a good-looking fallback stack */
+body, * {
+  font-family: 'Outfit', 'Segoe UI', 'Inter', 'Helvetica Neue', Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+}

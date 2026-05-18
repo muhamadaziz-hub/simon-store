@@ -1,0 +1,72 @@
+/* ===== REPAIR PAGE ===== */
+
+.repair-header {
+  background: linear-gradient(135deg, rgba(239,68,68,.1) 0%, rgba(252,165,165,.06) 100%);
+  border: 1px solid rgba(239,68,68,.2);
+  border-radius: 24px;
+  padding: 28px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.repair-header-icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+}
+.repair-header-title {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* Service item row */
+.repair-service-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  transition: background .2s;
+}
+.repair-service-row:last-child { border-bottom: none; }
+.repair-service-row:hover { background: rgba(255,255,255,.02); }
+
+.repair-service-name {
+  font-weight: 600;
+  font-size: .95rem;
+}
+.repair-service-desc {
+  font-size: .82rem;
+  color: #8888a8;
+  margin-top: 2px;
+}
+.repair-service-price {
+  background: linear-gradient(135deg, #6c5ce7, #7c6cf7);
+  color: white;
+  font-weight: 700;
+  font-size: .82rem;
+  padding: 6px 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Section card */
+.repair-section {
+  background: rgba(26,26,46,.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.repair-section-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(108,92,231,.08);
+}

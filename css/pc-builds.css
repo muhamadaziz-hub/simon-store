@@ -1,0 +1,96 @@
+/* ===== PC BUILDS PAGE ===== */
+
+.builds-header {
+  background: linear-gradient(135deg, rgba(108,92,231,.15) 0%, rgba(253,203,110,.06) 100%);
+  border: 1px solid rgba(108,92,231,.2);
+  border-radius: 24px;
+  padding: 28px;
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.builds-header-title { font-size: 2rem; font-weight: 800; }
+.builds-header-sub { color: #8888a8; font-size: .95rem; margin-top: 4px; }
+
+/* Type tabs */
+.builds-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.builds-tab {
+  padding: 10px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.1);
+  background: rgba(26,26,46,.6);
+  color: #8888a8;
+  font-weight: 600;
+  font-size: .9rem;
+  cursor: pointer;
+  transition: all .2s;
+  font-family: 'Outfit', sans-serif;
+}
+.builds-tab.active,
+.builds-tab:hover {
+  background: rgba(108,92,231,.25);
+  border-color: rgba(108,92,231,.5);
+  color: #e8e8f0;
+}
+
+/* Build card */
+.build-card {
+  background: rgba(26,26,46,.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 24px;
+  padding: 28px;
+  transition: all .3s cubic-bezier(.34,.1,.68,1);
+}
+.build-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px rgba(108,92,231,.2);
+  border-color: rgba(108,92,231,.3);
+}
+.build-card-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.build-spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  font-size: .88rem;
+}
+.build-spec-row:last-of-type { border-bottom: none; }
+.build-spec-label { color: #8888a8; }
+.build-spec-value { font-weight: 600; }
+.build-price {
+  margin-top: 20px;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #6c5ce7;
+}
+.build-order-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #6c5ce7, #7c6cf7);
+  color: white;
+  font-weight: 700;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: .95rem;
+  transition: all .2s;
+  font-family: 'Outfit', sans-serif;
+}
+.build-order-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(108,92,231,.35);
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIMON - Сборки ПК</title>
+  <link rel="stylesheet" href="css/tailwind.css">
+<script src="vendor/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/fonts.css">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/pc-builds.css">
+</head>
+<body class="h-full bg-bg text-txt overflow-auto">
+  <div id="app" class="h-full w-full relative">
+    <header class="fixed top-0 left-0 w-full z-50 header-bar">
+      <div class="flex items-center justify-between px-4 py-3 max-w-[1600px] mx-auto w-full">
+        <div class="flex items-center gap-2">
+          <button onclick="toggleMenu()" class="btn-press btn-hover flex items-center gap-1.5 bg-accent hover:bg-accentHover text-white px-4 py-2.5 rounded-xl text-sm font-semibold transition-all shadow-lg shadow-accent/20">
+            <i data-lucide="menu" style="width:18px;height:18px"></i>
+            <span data-t="nav_home" class="hidden sm:inline">Главная</span>
+          </button>
+          <a href="services.html" class="btn-press btn-hover flex items-center gap-1.5 bg-surface hover:bg-accent/30 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border border-white/10" style="text-decoration:none;color:inherit">
+            <i data-lucide="wrench" style="width:18px;height:18px"></i>
+            <span data-t="nav_services" class="hidden sm:inline">Услуги</span>
+          </a>
+          <a href="cart.html" class="btn-press btn-hover flex items-center gap-1.5 bg-surface hover:bg-accent/30 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all border border-white/10 relative" style="text-decoration:none;color:inherit">
+            <i data-lucide="shopping-cart" style="width:18px;height:18px"></i>
+            <span data-t="nav_cart" class="hidden sm:inline">Корзина</span>
+            <span id="cartBadge" class="hidden absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+          </a>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="relative hidden sm:block">
+            <input id="searchInput" type="text" data-tp="search_placeholder" placeholder="Поиск..." class="bg-surface border border-white/10 rounded-xl px-4 py-2.5 text-sm w-56 focus:outline-none focus:border-accent/50 transition-all" oninput="handleSearch(this.value)" onkeydown="if(event.key==='Enter')handleSearchEnter()">
+            <i data-lucide="search" style="width:16px;height:16px;position:absolute;right:12px;top:50%;transform:translateY(-50%);opacity:.4"></i>
+          </div>
+          <button onclick="openLangDropdown()" class="btn-press btn-hover bg-surface hover:bg-accent/30 px-4 py-2.5 rounded-xl text-sm font-semibold border border-white/10 transition-all">
+            <span id="langBtn">🇷🇺 RU</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div id="sideMenu" class="fixed left-0 top-[65px] z-40 rounded-r-3xl overflow-hidden transition-all duration-300 shadow-2xl side-menu">
+      <nav id="menuNav" class="flex flex-col gap-1 p-3 min-w-[240px]"></nav>
+    </div>
+    <div id="searchResults" class="fixed top-[65px] right-4 z-50 glass rounded-2xl p-3 hidden max-h-[500px] overflow-auto shadow-2xl" style="width:360px"></div>
+    <main id="mainContent" class="pt-[78px] pb-28 px-4 max-w-[1600px] mx-auto w-full"></main>
+    <div id="addedToast" class="hidden fixed bottom-32 left-1/2 -translate-x-1/2 bg-green-600/80 backdrop-blur text-white px-8 py-4 rounded-2xl font-bold shadow-2xl z-50 fade-in flex items-center gap-2">
+      <i data-lucide="check" style="width:20px;height:20px"></i>Добавлено в корзину
+    </div>
+    <div class="fixed bottom-0 left-0 w-full z-40 bottom-bar">
+      <div class="flex items-center gap-3 px-4 py-3 max-w-[1600px] mx-auto w-full">
+        <a href="support.html" class="btn-press btn-hover flex items-center gap-1.5 bg-surface hover:bg-accent/30 px-4 py-2.5 rounded-xl text-sm font-semibold border border-white/10 transition-all" style="text-decoration:none;color:inherit">
+          <i data-lucide="headphones" style="width:18px;height:18px"></i>
+          <span data-t="nav_support" class="hidden sm:inline">Поддержка</span>
+        </a>
+        <div class="glass-light rounded-xl px-4 py-2.5 text-sm flex items-center gap-2">
+          <span class="font-semibold text-accent" data-t="contacts_title">Контакты:</span>
+          <span class="text-txtDim" id="phoneDisplay">+996 220-05-67-60</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/shared.js"></script>
+  <script src="js/pc-builds.js"></script>
+</body>
+</html>

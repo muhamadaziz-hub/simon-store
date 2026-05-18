@@ -1,0 +1,60 @@
+/* ===== SERVICES PAGE ===== */
+
+.services-header {
+  margin-bottom: 32px;
+}
+.services-header h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+.services-header p {
+  color: #8888a8;
+  font-size: 1rem;
+}
+
+/* Service card */
+.service-card {
+  background: rgba(26,26,46,.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 24px;
+  padding: 28px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: all .3s cubic-bezier(.34,.1,.68,1);
+  cursor: pointer;
+}
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px rgba(108,92,231,.2);
+  border-color: rgba(108,92,231,.3);
+}
+.service-card-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  transition: transform .3s ease;
+}
+.service-card:hover .service-card-icon {
+  transform: scale(1.1);
+}
+.service-card-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+.service-card-desc {
+  color: #8888a8;
+  font-size: .9rem;
+  flex: 1;
+  line-height: 1.5;
+}
+.service-card-arrow {
+  margin-top: 16px;
+  color: #6c5ce7;
+  font-size: .875rem;
+  font-weight: 600;
+}
